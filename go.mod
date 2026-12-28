@@ -2,13 +2,12 @@ module ffreis-stock-simulator-dashboard-go
 
 go 1.26.0
 
-// scan-fix(govulncheck): go1.25.13 fixed 6 earlier stdlib CVEs (GO-2026-5026
-// et al. in net/http, encoding/asn1). A further batch (GO-2026-6617 et al.,
-// net/http/net/textproto/crypto/tls) landed since, failing `make
-// quality-gates` (govulncheck exits non-zero on ANY detected vulnerability,
-// reachable or not). go1.26.9 fixes all of them; govulncheck now reports
-// none at all.
-toolchain go1.26.9
+// scan-fix(govulncheck:GO-2026-7052,GO-2026-7051,GO-2026-7049,GO-2026-6859,GO-2026-6809):
+// go1.25.13 fixed 6 earlier stdlib CVEs (GO-2026-5026 et al. in net/http,
+// encoding/asn1), then GO-2026-6617 et al. (net/http/net/textproto/crypto/tls)
+// landed and go1.26.9 fixed those. A further 5-CVE batch landed since,
+// reachable via net/http and crypto/x509; go1.26.12 fixes all of them.
+toolchain go1.26.12
 
 require (
 	github.com/prometheus/client_golang v1.23.2
